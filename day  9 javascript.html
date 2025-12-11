@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #loader {
+    width: 60px;
+    height: 60px;
+    border: 8px solid #ddd;
+    border-top: 8px solid blue;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Hide the page content until loaded */
+body.loading *:not(#loader) {
+    display: none;
+}
+
+    </style>
+</head>
+<body class="loading">
+
+    <!-- 12 Loader MUST be first -->
+    <div id="loader"></div>
+    <!-- 1.Change the text of a button when clicked.  -->
+     <h1>1.Change the text of a button when clicked. </h1>
+    <button id="myBtn">Click Me</button>
+    <!-- 2.Show an alert when the mouse enters a specific area. -->
+     <h1>2.Show an alert when the mouse enters a specific area.</h1>
+     <div id="hoverArea" style="width: 200px; height: 150px; background: lightblue; margin-top: 20px;text-align: center;padding-top: 50px;">
+    Hover over this area
+</div>
+    <!-- 3.Detect when the user presses the "Enter" key.   -->
+     <h1>3.Detect when the user presses the "Enter" key.  </h1>
+     <input type="text" id="textInput" placeholder="Type something and press Enter">
+
+    <!-- 4.Change the background color of a page when a button is clicked. -->
+     <h1>4.Change the background color of a page when a button is clicked.</h1>
+     <button id="colorBtn">Change Background</button>
+
+    <!-- 5.Toggle a password field between text and password. -->
+     <h1>5.Toggle a password field between text and password.</h1>
+     <input type="password" id="mypassword" placeholder="Enter Password">
+<button id="toggleBtn">Show</button>
+
+    <!-- 6.Display the coordinates of the mouse pointer when moved -->
+     <h1>6.Display the coordinates of the mouse pointer when moved</h1>
+     <p id="coords">Move your mouse to see the coordinates...</p>
+
+    <!-- 7.Prevent the default behavior of a form submission. -->
+     <h1>7.Prevent the default behavior of a form submission.</h1>
+     <form id="myForm">
+    <input type="text" placeholder="Enter something">
+    <button type="submit">Submit</button>
+</form>
+
+<p id="msg"></p>
+   <!-- 8.Count the number of times a button is clicked. -->
+    <h1>8.Count the number of times a button is clicked.</h1>
+    <button id="countBtn">Click Me</button>
+    <p id="result">Clicked: 0 times</p>
+
+    <!-- 9.Create a button that disappears when clicked.  -->
+     <h1>9.Create a button that disappears when clicked. </h1>
+     <button id="hideBtn">Click to Hide Me</button>
+   <!-- 10.Toggle an element's visibility when another element is clicked. -->
+    <h1>10.Toggle an element's visibility when another element is clicked.</h1>
+    <button id="toggleTextBtn">Show/Hide Text</button>
+    <!-- 11.Play a sound when a button is clicked.  -->
+     <h1>11.Play a sound when a button is clicked. </h1>
+     <button id="soundBtn">Play Sound</button>
+
+<!-- Add an audio file -->
+<audio id="mySound">
+    <source src="good for the ghost - Alge.mp3" type="audio/mp3">
+</audio>
+
+    <!-- 12.Display a loading animation when the page is loading. -->
+     <h1>12.Display a loading animation when the page is loading.</h1>
+     <div id="loader"></div>
+    <h1>Page Content Loaded!</h1>
+    <!-- 13. Change an image when a button is clicked. -->
+     <h1>13. Change an image when a button is clicked.</h1>
+
+<img id="myImage" src="blood bg3.jpg" alt="Image" width="300">
+<br><br>
+<button id="changeImageBtn">Change Image</button>
+  
+
+  <!-- 14.Handle double-click on a button to change background color. -->
+   <h1>14.Handle double-click on a button to change background color.</h1>
+   <button id="dblClickBtn">Double-Click Me</button>
+
+  <!-- 15.Detect when the user presses the Enter key in an input field. -->
+   <h1>15.Detect when the user presses the Enter key in an input field.</h1>
+   <input type="text" id="enterInput" placeholder="Type something and press Enter">
+   <p id="enterMsg"></p>
+
+    <!-- 16.Display a message when the mouse enters and leaves a box. -->
+     <h1>16.Display a message when the mouse enters and leaves a box.</h1>
+     <div id="hoverBox" style="
+    width: 200px;
+    height: 150px;
+    background-color: lightcoral;
+    text-align: center;
+    line-height: 150px;
+    margin-bottom: 20px;
+    color: white;
+    font-weight: bold;
+">
+    Hover over me
+</div>
+
+<p id="hoverMsg"></p>
+<!-- 17.Create a keylogger that prints every key pressed on the keyboard. -->
+ <h1>17.Create a keylogger that prints every key pressed on the keyboard.</h1>
+ <p>Press any key on the keyboard:</p>
+<p id="keylog" style="font-size: 20px; font-weight: bold; color: blue;"></p>
+
+<!-- 18.Show an alert when the user right-clicks anywhere on the page. -->
+ <h1>18.Show an alert when the user right-clicks anywhere on the page.</h1>
+<p>Try right-clicking anywhere on the page.</p>
+
+<!-- 19.Disable a form submission using event.preventDefault(). -->
+ <h1>19.Disable a form submission using event.preventDefault().</h1>
+ <form id="disableForm">
+    <input type="text" placeholder="Type something">
+    <button type="submit">Submit</button>
+</form>
+
+<p id="formMsg"></p>
+<!-- 20.Create a form that validates input only when a field loses focus (blur). -->
+ <h1>20.Create a form that validates input only when a field loses focus (blur).</h1>
+ <form id="blurForm">
+    <label for="username">Username (min 3 characters):</label>
+    <input type="text" id="username" placeholder="Enter username">
+    <p id="usernameMsg" style="color: red; font-weight: bold;"></p>
+    <button type="submit">Submit</button>
+</form>
+
+
+
+    <script>
+        document.getElementById("myBtn").addEventListener("click", function () {
+    this.textContent = "Button Clicked!";
+});
+
+// task 2
+document.getElementById("hoverArea").addEventListener("mouseenter", function () {
+    alert("Mouse entered the area!");
+});
+
+// task 3
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        alert("Enter key was pressed!");
+    }
+});
+// task 4
+document.getElementById("colorBtn").addEventListener("click", function () {
+    document.body.style.backgroundColor = "lightgreen";
+});
+
+// task 5
+document.getElementById("toggleBtn").addEventListener("click", function () {
+    let pwd = document.getElementById("mypassword");
+
+    if (pwd.type === "password") {
+        pwd.type = "text";
+        this.textContent = "Hide";
+    } else {
+        pwd.type = "password";
+        this.textContent = "Show";
+    }
+});
+
+// task 6
+document.addEventListener("mousemove", function(event) {
+    let x = event.clientX;
+    let y = event.clientY;
+
+    document.getElementById("coords").textContent =
+        "X: " + x + " | Y: " + y;
+});
+// task 7
+document.getElementById("myForm").addEventListener("submit", function(event) {
+    event.preventDefault(); // Prevents form from submitting/reloading
+    document.getElementById("msg").textContent = "Form submission prevented!";
+});
+
+// task 8
+let count = 0;
+
+document.getElementById("countBtn").addEventListener("click", function () {
+    count++;
+    document.getElementById("result").textContent = "Clicked: " + count + " times";
+});
+// task 9
+document.getElementById("hideBtn").addEventListener("click", function () {
+    this.style.display = "none";
+});
+
+// task 10
+document.getElementById("toggleTextBtn").addEventListener("click", function () {
+    let box = document.getElementById("textBox");
+
+    if (box.style.display === "none") {
+        box.style.display = "block";
+    } else {
+        box.style.display = "none";
+    }
+});
+// task 11
+document.getElementById("soundBtn").addEventListener("click", function () {
+    let sound = document.getElementById("mySound");
+    sound.play();
+});
+
+// task 12
+// Add "loading" class to body when the script starts
+document.body.classList.add("loading");
+
+// Remove the loader when page is fully loaded
+window.addEventListener("load", function () {
+    document.getElementById("loader").style.display = "none";
+    document.body.classList.remove("loading");
+});
+
+// task 13
+ let imgChanged = false;
+
+document.getElementById("changeImageBtn").addEventListener("click", function() {
+    let img = document.getElementById("myImage");
+
+    if (!imgChanged) {
+        img.src = "girl image 1.png";
+        imgChanged = true;
+    } else {
+        img.src = "blood bg3.jpg";
+        imgChanged = false;
+    }
+});
+
+// task 14
+document.getElementById("dblClickBtn").addEventListener("dblclick", function() {
+    // Change to a random color
+    const randomColor = "#" + Math.floor(Math.random()*16777215).toString(16);
+    document.body.style.backgroundColor = randomColor;
+});
+
+// task 15
+document.getElementById("enterInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        document.getElementById("enterMsg").textContent = "You pressed Enter!";
+        // Optional: prevent form submission if inside a form
+        event.preventDefault();
+    }
+});
+// task 16
+// Make sure the DOM is loaded
+window.addEventListener("DOMContentLoaded", function() {
+    const box = document.getElementById("hoverBox");
+    const msg = document.getElementById("hoverMsg");
+
+    // When mouse enters the box
+    box.addEventListener("mouseenter", function() {
+        msg.textContent = "Mouse entered the box!";
+    });
+
+    // When mouse leaves the box
+    box.addEventListener("mouseleave", function() {
+        msg.textContent = "Mouse left the box!";
+    });
+});
+// task 17
+document.addEventListener("keydown", function(event) {
+    let log = document.getElementById("keylog");
+    log.textContent += event.key + " ";
+});
+// task 18
+document.addEventListener("keydown", function(event) {
+    let log = document.getElementById("keylog");
+    log.textContent += event.key + " ";
+});
+// task 19
+document.getElementById("disableForm").addEventListener("submit", function(event) {
+    event.preventDefault(); // Prevent form submission
+    document.getElementById("formMsg").textContent = "Form submission has been disabled!";
+});
+// task 29
+const usernameInput = document.getElementById("username");
+const usernameMsg = document.getElementById("usernameMsg");
+
+usernameInput.addEventListener("blur", function() {
+    if (usernameInput.value.length < 3) {
+        usernameMsg.textContent = "Username must be at least 3 characters!";
+    } else {
+        usernameMsg.textContent = ""; // Clear message if valid
+    }
+});
+
+// Optional: prevent form submission for demonstration
+document.getElementById("blurForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    if (usernameInput.value.length >= 3) {
+        alert("Form submitted successfully!");
+    } else {
+        alert("Form has errors, cannot submit.");
+    }
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+    
+</body>
+</html>
